@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Bhakti Sagar — Ocean of Devotion{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero Slideshow ────────────────────────────────────── -->
+<section class="hero-slideshow">
+  <div class="slides">
+    <div class="slide active" style="background-image: url('/static/images/home/home_krishna.jpg')"></div>
+    <div class="slide" style="background-image: url('/static/images/home/home_shiva.jpg')"></div>
+    <div class="slide" style="background-image: url('/static/images/home/home_durga.jpg')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  
+  <div class="hero-content">
+    <div class="hero-mandala">🕉️</div>
+    <p class="hero-tag">ॐ नमः शिवाय • Jai Shri Ram</p>
+    <h1 class="hero-title">
+      <span class="gradient-text">Bhakti Sagar</span><br/>
+      <span class="hero-dev">भक्ति सागर</span>
+    </h1>
+    <p class="hero-sub">Dive into the Ocean of Devotion — a sacred space for bhajans, prayers, and spiritual wisdom.</p>
+    <div class="hero-btns">
+      <a href="/bhajans" class="btn btn-primary">🎵 Explore Bhajans</a>
+      <a href="/schedule" class="btn btn-outline">🗓️ Pooja Schedule</a>
+    </div>
+  </div>
+  
+  <div class="hero-controls">
+    <button class="ctrl-prev">❮</button>
+    <div class="slide-dots">
+      <span class="dot active" onclick="setSlide(0)"></span>
+      <span class="dot" onclick="setSlide(1)"></span>
+      <span class="dot" onclick="setSlide(2)"></span>
+    </div>
+    <button class="ctrl-next">❯</button>
+  </div>
+</section>
+
+<!-- ── Daily Shlok ─────────────────────────────────────────── -->
+<section class="section shlok-section">
+  <div class="container">
+    <h2 class="section-title">Daily Divine Shlok</h2>
+    <div class="shlok-card">
+      <div class="shlok-icon">📿</div>
+      <p class="shlok-text">{{ quote.text }}</p>
+      <div class="shlok-divider">🌸</div>
+      <p class="shlok-translation">"{{ quote.translation }}"</p>
+      <p class="shlok-source">— {{ quote.source }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Divine Mantras ─────────────────────────────────────── -->
+<section class="section mantras-section">
+  <div class="container">
+    <h2 class="section-title">Sacred Mantras</h2>
+    <p class="section-sub">Powerful chants for peace and spiritual awakening</p>
+    <div class="mantras-grid">
+      {% for mantra in mantras %}
+      <div class="mantra-card">
+        <div class="mantra-header">
+          <h3>{{ mantra.name }}</h3>
+          <span class="mantra-om">🕉️</span>
+        </div>
+        <p class="mantra-text">{{ mantra.text }}</p>
+        <div class="mantra-meaning">
+          <strong>Meaning:</strong>
+          <p>{{ mantra.meaning }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Feature Cards ──────────────────────────────────────── -->
+<section class="section features-section">
+  <div class="container">
+    <h2 class="section-title">Explore the Divine</h2>
+    <p class="section-sub">A sanctuary for the soul — music, prayer, community</p>
+    <div class="features-grid">
+      <a href="/bhajans" class="feature-card card-orange">
+        <div class="feature-icon">🎵</div>
+        <h3>Bhajans</h3>
+        <p>Listen to soul-stirring devotional songs dedicated to Krishna, Shiva, Devi & Ram.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+      <a href="/schedule" class="feature-card card-purple">
+        <div class="feature-icon">🪔</div>
+        <h3>Pooja Schedule</h3>
+        <p>Never miss a sacred ceremony. Daily, weekly & special occasion poojas at a glance.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+      <a href="/gallery" class="feature-card card-green">
+        <div class="feature-icon">🌺</div>
+        <h3>Gallery</h3>
+        <p>Behold the divine — beautiful images from festivals, rituals, and sacred celebrations.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+      <a href="/contact" class="feature-card card-pink">
+        <div class="feature-icon">🙏</div>
+        <h3>Satsang</h3>
+        <p>Join our growing community of devotees. Ask questions, share blessings, stay connected.</p>
+        <span class="feature-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Strip ─────────────────────────────────────────── -->
+<section class="stats-strip">
+  <div class="stat"><span class="stat-num" data-target="500">0</span><span>+ Bhajans</span></div>
+  <div class="stat-divider">🕉️</div>
+  <div class="stat"><span class="stat-num" data-target="12000">0</span><span>+ Devotees</span></div>
+  <div class="stat-divider">🌸</div>
+  <div class="stat"><span class="stat-num" data-target="365">0</span><span> Days of Prayer</span></div>
+  <div class="stat-divider">🪔</div>
+  <div class="stat"><span class="stat-num" data-target="50">0</span><span>+ Festivals</span></div>
+</section>
+
+<!-- ── Featured Bhajans ───────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Today's Bhajans</h2>
+    <p class="section-sub">Immerse yourself in divine music</p>
+    <div class="bhajan-list-home" id="home-bhajans">
+      <!-- Injected by JS -->
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="/bhajans" class="btn btn-primary">View All Bhajans →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Festival Countdown ─────────────────────────────────── -->
+<section class="section festival-section">
+  <div class="container">
+    <h2 class="section-title">Upcoming Festivals</h2>
+    <div class="festivals-grid">
+      <div class="festival-card" style="--fc:#FF6B35">
+        <div class="festival-icon">🐘</div>
+        <h3>Ganesh Chaturthi</h3>
+        <p>27 Aug 2025</p>
+        <div class="festival-tag">Upcoming</div>
+      </div>
+      <div class="festival-card" style="--fc:#FFD700">
+        <div class="festival-icon">🪔</div>
+        <h3>Diwali</h3>
+        <p>20 Oct 2025</p>
+        <div class="festival-tag">Upcoming</div>
+      </div>
+      <div class="festival-card" style="--fc:#E74C3C">
+        <div class="festival-icon">🌹</div>
+        <h3>Navratri</h3>
+        <p>2 Oct 2025</p>
+        <div class="festival-tag">Upcoming</div>
+      </div>
+      <div class="festival-card" style="--fc:#2ECC71">
+        <div class="festival-icon">🎉</div>
+        <h3>Janmashtami</h3>
+        <p>16 Aug 2025</p>
+        <div class="festival-tag">Upcoming</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // ── Slideshow Logic ──────────────────────────────────────
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function setSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  document.querySelector('.ctrl-prev').addEventListener('click', () => setSlide(currentSlide - 1));
+  document.querySelector('.ctrl-next').addEventListener('click', () => setSlide(currentSlide + 1));
+
+  // Auto-advance
+  setInterval(() => setSlide(currentSlide + 1), 5000);
+
+  // ── Bhajans API ──────────────────────────────────────────
+  fetch('/api/bhajans').then(r=>r.json()).then(data=>{
+    const el = document.getElementById('home-bhajans');
+    el.innerHTML = data.slice(0,4).map(b=>`
+      <div class="bhajan-row">
+        <span class="brow-icon">${b.icon}</span>
+        <div class="brow-info">
+          <strong>${b.title}</strong>
+          <span>${b.artist}</span>
+        </div>
+        <span class="brow-cat">${b.category}</span>
+        <span class="brow-dur">⏱ ${b.duration}</span>
+        <button class="brow-play" onclick="playBhajan('${b.title}', '${b.url}')">▶</button>
+      </div>
+    `).join('');
+  });
+</script>
+{% endblock %}
